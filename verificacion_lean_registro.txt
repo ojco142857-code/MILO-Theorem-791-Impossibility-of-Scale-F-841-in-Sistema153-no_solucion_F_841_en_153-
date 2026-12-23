@@ -1,0 +1,25 @@
+﻿=== VERIFICACION FORMAL LEAN 4.36.0 + MATHLIB — TEOREMA #791 DE MILO ===
+FECHA_LOCAL_HONDA: 2026-12-22 12:50:14
+MODULO_1: Teorema791F841En153.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.no_solucion_F_841_en_153' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+EXIT_CODE_1: 0
+
+MODULO_2: Teorema791F841En153Verificado.lean
+'CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.no_solucion_F_841_en_153' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema791.identidades_y_cota_841' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema791.tres_dvd_a_incondicional_en_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema791.ciento_sesenta_y_ocho_dvd_a_en_153' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema791.cierre_local_arquimediano_168' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema791.obstruccion_local_168_y_prueba_independiente_841' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+'MILO.Teorema791.fortalecimiento_sin_hKA_841' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema791.escala_limite_local_y_familia_primos_841' depends on axioms: [propext, Classical.choice, Quot.sound]
+'MILO.Teorema791.necesidad_hipotesis_y_testigos_841' depends on axioms: [propext]
+'MILO.Teorema791.teorema_791_maestro' depends on axioms: [propext, Classical.choice, Quot.sound]
+EXIT_CODE_2: 0
+LEAN_ACTIVOS: 0

@@ -1,0 +1,47 @@
+VERIFICACION FORMAL FINAL EN LEAN 4.36.0 + MATHLIB
+==================================================
+Teorema #791 de MILO — no_solucion_F_841_en_153 (Seccion 8.43)
+Autor: Guillermo Antonio Rojas Aviles (MILO, Honda, Tolima, Colombia)
+Fecha local (Honda, Tolima): 2026-12-22 12:50:14
+Toolchain: leanprover/lean4:v4.36.0
+Fuente en proyecto: FORMAL_N3/Sistema153_8_43.lean (lineas 1-1255; Teorema #791 en 1249-1255)
+
+1. EJECUCION EN SERIE (LEAN_NUM_THREADS=1, -j 1)
+------------------------------------------------
+- Modulo 1: Teorema791F841En153.lean -> EXIT_CODE_1: 0
+- Modulo 2: Teorema791F841En153Verificado.lean -> EXIT_CODE_2: 0
+- Errores: 0 | Advertencias: 0 | sorry: 0 | sorryAx: 0 | native_decide: 0
+- Procesos Lean activos al cierre (LEAN_ACTIVOS): 0
+
+2. AXIOMAS CERTIFICADOS (#print axioms)
+---------------------------------------
+- CuadradosMagicos3x3.Nivel3.Seccion8_43.Sistema153.no_solucion_F_841_en_153
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.identidades_y_cota_841
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.tres_dvd_a_incondicional_en_153
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.ciento_sesenta_y_ocho_dvd_a_en_153
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.cierre_local_arquimediano_168
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.obstruccion_local_168_y_prueba_independiente_841
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.fortalecimiento_sin_hKA_841
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.escala_limite_local_y_familia_primos_841
+    [propext, Classical.choice, Quot.sound]
+- MILO.Teorema791.necesidad_hipotesis_y_testigos_841
+    [propext]
+- MILO.Teorema791.teorema_791_maestro
+    [propext, Classical.choice, Quot.sound]
+
+3. VERIFICACION INDEPENDIENTE EN SYMPY
+--------------------------------------
+- Script: PRUEBAS/verificar_teorema_791_sympy.py (SymPy 1.14.0)
+- Resultado: ALL_OK (identidades, mod 3, mod 7, cota 168 | a -> 34*168^2 = 959616,
+  barrido exhaustivo 1 <= a <= 144 en F = 841, y testigos exactos).
+
+4. ESTADO FINAL
+---------------
+CERTIFICADO INCONDICIONALMENTE EN LEAN 4.36.0 + MATHLIB (EXCLUSIVAMENTE AXIOMAS ESTANDAR).

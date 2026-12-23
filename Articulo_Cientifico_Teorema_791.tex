@@ -1,0 +1,187 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\newcounter{thm}[section]
+\renewcommand{\thethm}{\thesection.\arabic{thm}}
+\newenvironment{teorema}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Teorema \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{proposicion}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Proposici\'on \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{lema}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Lema \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{corolario}[1][]{\refstepcounter{thm}\par\medskip\noindent\textbf{Corolario \thethm}\ifx&#1&\else\ \textbf{(#1)}\fi.\ \itshape}{\par\medskip}
+\newenvironment{demostracion}{\par\noindent\textit{Demostraci\'on.}\ }{\hfill$\square$\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Imposibilidad de la Primera Escala Abierta $F = 841 = 29^2$ en el Sistema Acoplado $m_G = 153$ de $N_3$}\\[0.6em]
+{\large Teorema \#791 del \'Indice Maestro de MILO (\path{no_solucion_F_841_en_153})}\\[0.8em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\begin{abstract}
+En el marco del problema abierto de la existencia de un cuadrado m\'agico $3\times 3$ estrictamente positivo de nueve cuadrados perfectos distintos ($9/9$), y dentro del programa de cierre del nivel triprimo $N_3$ del proyecto MILO, se demuestra incondicionalmente y se certifica en Lean 4.36.0 + Mathlib el Teorema \#791 (\path{no_solucion_F_841_en_153}, Secci\'on 8.43). El resultado establece que no existen enteros $g, b, K_A, a$ con $a \neq 0$ que satisfagan simult\'aneamente $g^2 = 841^2 + 16a^2$, $b^2 = 841^2 - 34a^2$ y $K_A^2 = 16\cdot 841^2 + 306a^2$, cerrando la primera escala abierta $F = 29^2 = 841$ del bloque $N_* = 25, m_G = 153$. Se presentan dos demostraciones completamente independientes: una v\'ia el descenso infinito cu\'artico de Fermat (que prescinde incluso de la ecuaci\'on en $K_A$) y otra puramente local-arquimediana basada en la obstrucci\'on incondicional $168 \mid a$ ($\operatorname{mcm}(8,3,7)=168$), la cual cierra sin descenso todo $F \in \mathbb{Z}$ con $\gcd(F,42)=1$ y $|F| \le 979$. Se exhiben adem\'as testigos aritm\'eticos exactos que prueban la necesidad de la no degeneraci\'on $a \neq 0$ y la resolubilidad individual de cada ecuaci\'on en $F = 841$.
+\end{abstract}
+
+\noindent\textbf{Palabras clave:} cuadrados m\'agicos de cuadrados $3\times 3$, nivel triprimo $N_3$, sistema acoplado $m_G = 153$, escala $F = 841 = 29^2$, obstrucci\'on local $168 \mid a$, descenso infinito de Fermat, verificaci\'on formal Lean 4.
+
+\section{Introducci\'on y alcance del resultado}
+
+El problema de los cuadrados m\'agicos de cuadrados $3\times 3$ pregunta si existen nueve enteros positivos distintos $z_1, \dots, z_9 \in \mathbb{Z}_{>0}$, primitivos ($\gcd(z_1,\dots,z_9)=1$), tales que la matriz de sus cuadrados $+z_i^2 > 0$ tenga las ocho sumas m\'agicas (tres filas, tres columnas y dos diagonales) iguales a $3E^2$, donde $E$ es la ra\'iz del centro. La literatura cl\'asica sobre este problema —entre ella Bremner~\cite{Bremner1999}, Cain~\cite{Cain2019}, Rome y Yamagishi~\cite{RomeYamagishi2021}, y Auel y Singer~\cite{AuelSinger2023}— conecta la existencia de un cuadrado $9/9$ con la aritm\'etica de curvas el\'ipticas, progresiones aritm\'eticas de cuadrados y factorizaciones en el anillo de enteros gaussianos $\mathbb{Z}[i]$.
+
+En el programa sistem\'atico MILO, los centros se estratifican por el n\'umero $\omega(E)$ de primos congruentes con $1 \pmod{4}$ que dividen a $E$. Los niveles monoprimo $N_1$ ($\omega(E)=1$) y biprimo $N_2$ ($\omega(E)=2$) han sido cerrados incondicionalmente. El esfuerzo central se concentra en el nivel triprimo $N_3$ ($\omega(E)=3$). Dentro del bloque $N_* = 25$ de la Secci\'on 8.43, al estudiar la rama $m_G = 153 = 9 \cdot 17$ bajo los cambios $a = \tilde{u}/4$ y $b = L_A/3$, el sistema diof\'antico acoplado adopta la forma
+\begin{equation}\label{eq:sistema153}
+g^2 = F^2 + 16a^2, \qquad b^2 = F^2 - 34a^2, \qquad K_A^2 = 16F^2 + 306a^2, \qquad a \neq 0.
+\end{equation}
+Para los primeros primos $q \equiv 1 \pmod 4$ ya cubiertos por reducciones previas ($5, 13, 17$), la primera escala prima cuadrada abierta que emerg\'ia en $m_G = 153$ correspond\'ia a $q = 29$, es decir, $F = 29^2 = 841$.
+
+\begin{teorema}[Teorema \#791 de MILO --- \path{no_solucion_F_841_en_153}]\label{thm:791}
+No existen enteros $g, b, K_A, a \in \mathbb{Z}$ con $a \neq 0$ tales que se cumplan simult\'aneamente
+\[
+g^2 = 841^2 + 16a^2, \qquad b^2 = 841^2 - 34a^2, \qquad K_A^2 = 16 \cdot 841^2 + 306a^2.
+\]
+\end{teorema}
+
+Adem\'as del enunciado oficial del Teorema~\ref{thm:791}, este paquete certifica en Lean 4 cinco motores estructurales complementarios: (i) las identidades exactas y la cota arquimediana $|a| \le 144$ en $F = 841$; (ii) la obstrucci\'on local incondicional $168 \mid a$ y $4 \mid K_A$, que da una prueba independiente y elemental sin descenso para $F = 841$ y cierra simult\'aneamente todo $F \in \mathbb{Z}$ con $\gcd(F,42)=1$ y $|F| \le 979$; (iii) el fortalecimiento global que elimina la tercera ecuaci\'on en $K_A$; (iv) la frontera entre el r\'egimen local ($F = 31^2 = 961$) y las escalas primas cuadradas superiores ($37^2, 41^2, 53^2, 73^2$) cerradas por el descenso cu\'artico; y (v) testigos exactos que muestran la necesidad de $a \neq 0$ y la resolubilidad individual de cada ecuaci\'on en $F = 841$.
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} El Teorema~\ref{thm:791} cierra incondicionalmente la primera escala abierta $F = 841 = 29^2$ (y, mediante sus motores asociados, el rango local $|F| \le 979$ con $\gcd(F,42)=1$ as\'i como las escalas primas cuadradas superiores v\'ia el Teorema \#790) en el sistema acoplado $m_G = 153$ del bloque $N_* = 25$. Este resultado no cierra por s\'i solo la totalidad del nivel triprimo $N_3$ ni resuelve el problema global $9/9$ para centros con $\omega(E) \ge 4$, ramas que permanecen abiertas en la investigaci\'on activa de MILO.
+
+\section{Identidades algebraicas y cota arquimediana en $F = 841$}
+
+Evaluando la escala $F = 841 = 29^2$, se obtiene $F^2 = 707\,281$ y $16F^2 = 11\,316\,496$. La estructura combinatoria del sistema \eqref{eq:sistema153} en esta escala queda caracterizada por el siguiente motor.
+
+\begin{proposicion}[Motor 1 --- \path{identidades_y_cota_841}]\label{prop:m1}
+Si $g, b, K_A, a \in \mathbb{Z}$ satisfacen $g^2 = 841^2 + 16a^2$, $b^2 = 841^2 - 34a^2$ y $K_A^2 = 16\cdot 841^2 + 306a^2$, entonces:
+\begin{align*}
+34a^2 &\le 707\,281, & |a| &\le 144, \\
+g^2 + b^2 &= 1\,414\,562 - 18a^2, & K_A^2 - 11\,316\,496 &= 306a^2.
+\end{align*}
+\end{proposicion}
+
+\begin{demostracion}
+Como $b^2 \ge 0$, la ecuaci\'on $b^2 = 841^2 - 34a^2$ implica $34a^2 \le 707\,281$. Si fuera $|a| \ge 145$, tendr\'iamos $34a^2 \ge 34 \cdot 145^2 = 714\,850 > 707\,281$, contradicci\'on; luego $|a| \le 144$ (con $34\cdot 144^2 = 705\,024 \le 707\,281$). Las identidades para $g^2 + b^2$ y $K_A^2 - 16\cdot 841^2$ se siguen directamente sumando las ecuaciones en $g^2$ y $b^2$ y despejando en la ecuaci\'on de $K_A^2$.
+\end{demostracion}
+
+La cota $|a| \le 144$ tiene un significado estrat\'egico inmediato: cualquier obstrucci\'on congruencial que fuerce un m\'odulo $M > 144$ tal que $M \mid a$ destruye de golpe toda soluci\'on con $a \neq 0$ en $F = 841$ sin necesidad de invocar teor\'ia de curvas el\'ipticas ni descenso infinito.
+
+\section{Obstrucci\'on local incondicional $168 \mid a$ y prueba independiente}
+
+Una ventaja notable del sistema completo \eqref{eq:sistema153} es la interacci\'on entre los primos $2$, $3$ y $7$. Aunque la ecuaci\'on en $K_A$ no se requiere en el descenso global, al combinarla con $g^2$ y $b^2$ emerge una cascada de congruencias completamente elemental.
+
+\begin{lema}[Obstrucci\'on incondicional m\'odulo $3$ --- \path{tres_dvd_a_incondicional_en_153}]\label{lem:mod3}
+Para cualesquiera $g, F, a \in \mathbb{Z}$, si $3 \nmid F$ y $g^2 = F^2 + 16a^2$, entonces $3 \mid a$.
+\end{lema}
+
+\begin{demostracion}
+Reduciendo $g^2 = F^2 + 16a^2$ m\'odulo $3$ y usando $16 \equiv 1 \pmod 3$, se obtiene $g^2 \equiv F^2 + a^2 \pmod 3$. Como $3 \nmid F$, necesariamente $F^2 \equiv 1 \pmod 3$. Si fuera $3 \nmid a$, tambi\'en $a^2 \equiv 1 \pmod 3$, de modo que $g^2 \equiv 2 \pmod 3$, imposible porque los residuos cuadr\'aticos m\'odulo $3$ son $\{0,1\}$. Por tanto $3 \mid a$, sin ninguna hip\'otesis adicional sobre $g$.
+\end{demostracion}
+
+\begin{proposicion}[Motor 2 --- \path{ciento_sesenta_y_ocho_dvd_a_en_153} y \path{cierre_local_arquimediano_168}]\label{prop:m2}
+Sean $g, b, K_A, F, a \in \mathbb{Z}$ soluciones de \eqref{eq:sistema153}. Si $2 \nmid F$, $3 \nmid F$ y $7 \nmid F$, entonces $168 \mid a$ y $4 \mid K_A$. En consecuencia, si adem\'as $F^2 < 34 \cdot 168^2 = 959\,616$ (equivalentemente, $|F| \le 979$), no existe ninguna soluci\'on con $a \neq 0$.
+\end{proposicion}
+
+\begin{demostracion}
+Primero, como $F$ es impar, $F^2 \equiv 1 \pmod 8$. Si $a$ fuera impar, $b^2 = F^2 - 34a^2 \equiv 1 - 2 \equiv 7 \pmod 8$, imposible; as\'i $a = 2a_1$. Entonces $K_A^2 = 16F^2 + 1224a_1^2$ es par, luego $K_A = 2k_1$ y $k_1^2 = 4F^2 + 306a_1^2$. Si $a_1$ fuera impar, $k_1^2 \equiv 4 + 2 \equiv 6 \pmod 8$, imposible; as\'i $a_1 = 2a_2$, $k_1 = 2k_2$ y $k_2^2 = F^2 + 306a_2^2$. Si $a_2$ fuera impar, $k_2^2 \equiv 1 + 2 \equiv 3 \pmod 8$, imposible; luego $a_2 = 2a_3$, dando $8 \mid a$ y $4 \mid K_A$.
+
+Segundo, por el Lema~\ref{lem:mod3}, $3 \nmid F$ implica $3 \mid a$. Tercero, en $\mathbb{Z}/7\mathbb{Z}$ los residuos cuadr\'aticos son $\{0,1,2,4\}$ y el sistema se reduce a $g^2 \equiv F^2 + 2a^2$, $b^2 \equiv F^2 + a^2$ y $K_A^2 \equiv 2F^2 + 5a^2 \pmod 7$; para todo $F \not\equiv 0$ y $a \not\equiv 0 \pmod 7$ al menos uno de los tres segundos miembros pertenece a $\{3,5,6\}$, forzando $7 \mid a$.
+
+Como $8$, $3$ y $7$ son coprimos dos a dos, $\operatorname{mcm}(8,3,7)=168$ divide a $a$. Si $a = 168k$ con $k \neq 0$, entonces $k^2 \ge 1$ y la cota $34a^2 \le F^2$ exige $959\,616 = 34 \cdot 168^2 \le 34a^2 \le F^2$, contradiciendo $F^2 < 959\,616$.
+\end{demostracion}
+
+Como $841$ es impar, $841 = 3 \cdot 280 + 1$, $841 = 7 \cdot 120 + 1$ y $841^2 = 707\,281 < 959\,616$, la Proposici\'on~\ref{prop:m2} proporciona una demostraci\'on puramente local-arquimediana y completamente independiente del Teorema~\ref{thm:791} (\path{obstruccion_local_168_y_prueba_independiente_841}).
+
+\section{Frontera local-global, fortalecimiento sin $K_A$ y necesidad de hip\'otesis}
+
+El umbral $|F| \le 979$ de la Proposici\'on~\ref{prop:m2} delimita con exactitud hasta d\'onde alcanza el cierre puramente local en $m_G = 153$: entre los cuadrados de primos $q$ con $\gcd(q,42)=1$, el criterio $168 \mid a$ cierra $q \in \{5, 11, 13, 17, 19, 23, 29, 31\}$, siendo $F = 31^2 = 961$ la \'ultima escala prima cuadrada cubierta por la obstrucci\'on local ($961^2 = 923\,521 < 959\,616$). A partir de $q = 37$ ($F = 37^2 = 1369 > 979$), el argumento local-arquimediano deja de bastar por s\'i solo y entra en acci\'on el descenso infinito cu\'artico de Fermat del Teorema \#790 (\path{no_solucion_sistema153_universal}), el cual reduce $(g^2 = F^2 + 16a^2, b^2 = F^2 - 34a^2)$ a la cu\'artica $b_1^2 = t^4 - 42s^2t^2 + 16s^4$ y prueba que la tercera ecuaci\'on en $K_A$ es prescindible globalmente (\path{fortalecimiento_sin_hKA_841}).
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|c|p{6.6cm}|}
+\hline
+\textbf{Escala $F = q^2$} & \textbf{$F^2$} & \textbf{M\'etodo de cierre} & \textbf{Observaci\'on estructural en $m_G = 153$} \\
+\hline
+$F = 29^2 = 841$ & $707\,281$ & Local $168 \mid a$ y Descenso & Primera escala abierta (Teorema \#791); doble cierre. \\
+$F = 31^2 = 961$ & $923\,521$ & Local $168 \mid a$ y Descenso & \'Ultimo cuadrado primo con $F^2 < 959\,616$. \\
+$F = 37^2 = 1369$ & $1\,874\,161$ & Descenso cu\'artico & Primera escala prima cuadrada sobre el umbral $979$. \\
+$F = 41^2 = 1681$ & $2\,825\,761$ & Descenso cu\'artico & Cerrada sin usar $K_A$ (Motor 4). \\
+$F = 53^2 = 2809$ & $7\,890\,481$ & Descenso cu\'artico & Cerrada sin usar $K_A$ (Motor 4). \\
+$F = 73^2 = 5329$ & $28\,398\,241$ & Descenso cu\'artico & Supera incluso $840\sqrt{34} \approx 4898$; cierre global. \\
+\hline
+\end{tabular}
+\tablacaption{Frontera entre el cierre local-arquimediano ($168 \mid a$) y el descenso cu\'artico global en $m_G = 153$.}
+\end{center}
+
+Para confirmar que ninguna hip\'otesis del Teorema~\ref{thm:791} es superflua en el enfoque local y que el acoplamiento simult\'aneo es imprescindible, el Motor 5 (\path{necesidad_hipotesis_y_testigos_841}) certifica cuatro testigos aritm\'eticos exactos en $F = 841$:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|l|c|p{6.0cm}|}
+\hline
+\textbf{Hip\'otesis relajada} & \textbf{Testigo exacto} & \textbf{Identidad verificada en aritm\'etica exacta} \\
+\hline
+Se omite $a \neq 0$ & $(g,b,K_A,a)=(841,841,3364,0)$ & Satisface las tres ecuaciones simult\'aneamente. \\
+Solo $g^2 = 841^2 + 16a^2$ & $(a,g) = (3045, 12209)$ & $841^2 + 16\cdot 3045^2 = 149\,059\,681 = 12209^2$. \\
+Solo $b^2 = 841^2 - 34a^2$ & $(a,b) = (28, 825)$ & $841^2 - 34\cdot 28^2 = 680\,625 = 825^2$ (\'unico $a > 0$). \\
+Solo $K_A^2 = 16\cdot 841^2 + 306a^2$ & $(a,K_A) = (40, 3436)$ & $16\cdot 841^2 + 306\cdot 40^2 = 11\,806\,096 = 3436^2$. \\
+\hline
+\end{tabular}
+\tablacaption{Testigos exactos de necesidad de hip\'otesis y resolubilidad individual en $F = 841 = 29^2$.}
+\end{center}
+
+\section{Verificaci\'on formal en Lean 4.36.0 + Mathlib}
+
+La certificaci\'on formal se realiz\'o en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}) sobre el extracto autocontenido \path{Teorema791F841En153.lean} y el m\'odulo de extensi\'on \path{Teorema791F841En153Verificado.lean}, con \path{EXIT_CODE_1 = 0}, \path{EXIT_CODE_2 = 0}, cero errores, cero advertencias, cero \path{sorry}, cero \path{sorryAx}, sin \path{native_decide}, y axiomas exclusivamente est\'andar. La comprobaci\'on independiente en SymPy 1.14.0 (\path{PRUEBAS/verificar_teorema_791_sympy.py}) devolvi\'o \path{ALL_OK}.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Contenido matem\'atico certificado} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{no_solucion_F_841_en_153} & Teorema \#791 oficial en $F = 841$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{identidades_y_cota_841} & Motor 1: $|a| \le 144$ e identidades. & \path{propext, Classical.choice, Quot.sound} \\
+\path{tres_dvd_a_incondicional_en_153} & $3 \nmid F \Rightarrow 3 \mid a$ sin hip\'otesis en $g$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{ciento_sesenta_y_ocho_dvd_a_en_153} & Obstrucci\'on conjunta $168 \mid a \wedge 4 \mid K_A$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{cierre_local_arquimediano_168} & Cierre sin descenso para $|F| \le 979$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{obstruccion_local_168_y_prueba_independiente_841} & Segunda prueba independiente de \#791. & \path{propext, Classical.choice, Quot.sound} \\
+\path{fortalecimiento_sin_hKA_841} & Motor 3: cierre de $F = 841$ sin $K_A$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{escala_limite_local_y_familia_primos_841} & Motor 4: $31^2, 37^2, 41^2, 53^2, 73^2$. & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_841} & Motor 5: cuatro testigos exactos. & \path{propext} \\
+\path{teorema_791_maestro} & S\'intesis unificada del paquete \#791. & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Correspondencia formal y axiomas certificados en Lean 4.36.0 + Mathlib para el Teorema \#791.}
+\end{center}
+
+\begin{thebibliography}{9}
+\bibitem{Bremner1999} A. Bremner, \textit{On squares of squares}, Acta Arithmetica \textbf{88} (1999), 289--297.
+\bibitem{Cain2019} A. J. Cain, \textit{Nine Squares: A Survey of the $3\times 3$ Magic Square of Squares Problem}, manuscrito de revisi\'on, 2019.
+\bibitem{RomeYamagishi2021} N. Rome y S. Yamagishi, \textit{On the existence of magic squares of squares}, arXiv:2109.13946, 2021.
+\bibitem{AuelSinger2023} A. Auel y M. Singer, \textit{Rational points on magic squares of squares}, manuscrito, 2023.
+\bibitem{MILOFuente} Proyecto MILO, \textit{M\'odulo formal \path{FORMAL_N3/Sistema153_8_43.lean}}, l\'ineas 1--1255 (Teorema \#791 en l\'ineas 1249--1255), Secci\'on 8.43, 2026.
+\bibitem{MILODemo791} G. A. Rojas Avil\'es, \textit{Demostraci\'on completa del Teorema \#791 de MILO (\path{Demostracion_Completa_Teorema_791.pdf})}, paquete adjunto, 2026.
+\end{thebibliography}
+
+\end{document}

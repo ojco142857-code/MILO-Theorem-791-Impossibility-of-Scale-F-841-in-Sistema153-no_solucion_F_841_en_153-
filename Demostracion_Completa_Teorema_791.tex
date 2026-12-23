@@ -1,0 +1,227 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,url}
+
+\setlength{\hoffset}{0cm}
+\setlength{\voffset}{0cm}
+\setlength{\oddsidemargin}{-0.04cm}
+\setlength{\evensidemargin}{-0.04cm}
+\setlength{\textwidth}{16cm}
+\setlength{\topmargin}{-0.04cm}
+\setlength{\headheight}{0cm}
+\setlength{\headsep}{0cm}
+\setlength{\textheight}{24.7cm}
+\setlength{\footskip}{1cm}
+\setlength{\emergencystretch}{3em}
+\def\UrlBreaks{\do\/\do\_\do\.\do\-}
+
+\newcounter{tablacnt}
+\newcommand{\tablacaption}[1]{%
+  \refstepcounter{tablacnt}%
+  \par\smallskip\noindent{\small\textbf{Tabla \thetablacnt:} #1}\par\medskip}
+
+\begin{document}
+
+\begin{center}
+{\LARGE\bfseries Demostraci\'on Completa y Autocontenida del Teorema \#791 de MILO}\\[0.5em]
+{\large Imposibilidad de la Primera Escala Abierta $F = 841 = 29^2$ en el Sistema Acoplado $m_G = 153$}\\[0.5em]
+{\normalsize Identificador Lean 4: \path{no_solucion_F_841_en_153}}\\[0.7em]
+{\normalsize Guillermo Antonio Rojas Avil\'es}\\
+{\small MILO, Honda, Tolima, Colombia \quad---\quad \url{https://cuadradosmagicos3x3.com/}}\\
+{\small 22 de diciembre de 2026}
+\end{center}
+
+\section{Introducci\'on y alcance del resultado}
+
+Este documento desarrolla paso a paso, sin omisiones algebraicas ni saltos l\'ogicos, la demostraci\'on completa del Teorema \#791 del \'Indice Maestro de MILO (\path{no_solucion_F_841_en_153}, Secci\'on 8.43) y de sus cinco motores estructurales asociados. El resultado se inscribe en la investigaci\'on del problema $9/9$ estrictamente positivo: determinar si existen nueve enteros positivos distintos $z_1,\dots,z_9 \in \mathbb{Z}_{>0}$, primitivos, cuyos cuadrados $+z_i^2 > 0$ formen un cuadrado m\'agico $3\times 3$ con las ocho sumas iguales a $3E^2$. Tras el cierre incondicional de los niveles $N_1$ ($\omega(E)=1$) y $N_2$ ($\omega(E)=2$), el nivel triprimo $N_3$ ($\omega(E)=3$) se descompone en bloques diof\'anticos acoplados; en el bloque $N_* = 25$, la rama $m_G = 153 = 9 \cdot 17$ conduce al sistema
+\[
+g^2 = F^2 + 16a^2, \qquad b^2 = F^2 - 34a^2, \qquad K_A^2 = 16F^2 + 306a^2, \qquad a \neq 0,
+\]
+donde $a = \tilde{u}/4$ y $b = L_A/3$. Para los primos $q \equiv 1 \pmod 4$, la primera escala prima cuadrada abierta en este bloque es $F = 29^2 = 841$.
+
+\medskip\noindent\textbf{Enunciado completo del Teorema \#791 (\path{no_solucion_F_841_en_153}).}
+\textit{No existen enteros $g, b, K_A, a \in \mathbb{Z}$ tales que $a \neq 0$ y se satisfagan simult\'aneamente:}
+\begin{align}
+g^2 &= 841^2 + 16a^2, \label{eq:d1}\\
+b^2 &= 841^2 - 34a^2, \label{eq:d2}\\
+K_A^2 &= 16 \cdot 841^2 + 306a^2. \label{eq:d3}
+\end{align}
+
+\medskip\noindent\textbf{Motores estructurales desarrollados en esta demostraci\'on:}
+\begin{itemize}
+\item \textbf{Motor 1 (\path{identidades_y_cota_841}):} identidades exactas y cota arquimediana \'optima $|a| \le 144$ en $F = 841$.
+\item \textbf{Motor 2 (\path{tres_dvd_a_incondicional_en_153}, \path{ciento_sesenta_y_ocho_dvd_a_en_153}, \path{cierre_local_arquimediano_168}, \path{obstruccion_local_168_y_prueba_independiente_841}):} prueba elemental completamente independiente (sin descenso infinito) basada en la obstrucci\'on local $168 \mid a$ y $4 \mid K_A$, que cierra simult\'aneamente todo $F \in \mathbb{Z}$ con $\gcd(F,42)=1$ y $|F| \le 979$.
+\item \textbf{Motor 3 (\path{fortalecimiento_sin_hKA_841}):} cierre global de $F = 841$ prescindiendo de \eqref{eq:d3} mediante el descenso infinito cu\'artico de Fermat del Teorema \#790.
+\item \textbf{Motor 4 (\path{escala_limite_local_y_familia_primos_841}):} caracterizaci\'on exacta de la frontera local ($F = 31^2 = 961$) frente a las escalas primas cuadradas superiores ($37^2, 41^2, 53^2, 73^2$).
+\item \textbf{Motor 5 (\path{necesidad_hipotesis_y_testigos_841}):} testigos aritm\'eticos exactos para $a = 0$ y para cada ecuaci\'on individual \eqref{eq:d1}, \eqref{eq:d2} y \eqref{eq:d3} en $F = 841$.
+\end{itemize}
+
+\medskip\noindent\textbf{Delimitaci\'on honesta del alcance.} Esta demostraci\'on cierra incondicionalmente la primera escala abierta $F = 841 = 29^2$ en el sistema acoplado $m_G = 153$, as\'i como todo el rango local $|F| \le 979$ con $\gcd(F,42)=1$ y las escalas superiores certificadas v\'ia el descenso global del Teorema \#790. No implica por s\'i sola el cierre global de todo el nivel triprimo $N_3$ ni resuelve el problema $9/9$ para centros con $\omega(E) \ge 4$.
+
+\section{Paso 1: Identidades exactas y cota arquimediana en $F = 841$ (Motor 1)}
+
+Calculamos primero los par\'ametros num\'ericos exactos asociados a $F = 29^2 = 841$:
+\[
+F^2 = 841^2 = 707\,281, \qquad 2F^2 = 1\,414\,562, \qquad 16F^2 = 11\,316\,496.
+\]
+Supongamos que $(g,b,K_A,a) \in \mathbb{Z}^4$ cumple \eqref{eq:d1}--\eqref{eq:d3}.
+\begin{enumerate}
+\item Como $b^2 \ge 0$ para todo $b \in \mathbb{Z}$, de \eqref{eq:d2} se deduce inmediatamente
+\[
+34a^2 = 841^2 - b^2 \le 841^2 = 707\,281.
+\]
+\item Evaluando $34 \cdot 144^2 = 34 \cdot 20\,736 = 705\,024 \le 707\,281$ y $34 \cdot 145^2 = 34 \cdot 21\,025 = 714\,850 > 707\,281$, se concluye que si $|a| \ge 145$ entonces $34a^2 = 34|a|^2 \ge 714\,850 > 707\,281$, contradicci\'on. Por lo tanto, la cota arquimediana \'optima es
+\[
+|a| \le 144.
+\]
+\item Sumando \eqref{eq:d1} y \eqref{eq:d2} se elimina $a^2$ parcialmente y resulta
+\[
+g^2 + b^2 = (841^2 + 16a^2) + (841^2 - 34a^2) = 2\cdot 841^2 - 18a^2 = 1\,414\,562 - 18a^2.
+\]
+\item Restando $16\cdot 841^2$ en \eqref{eq:d3} se obtiene $K_A^2 - 11\,316\,496 = 306a^2$.
+\end{enumerate}
+Esto demuestra completamente el Motor 1 (\path{identidades_y_cota_841}).
+
+\section{Paso 2: Cascada 2-\'adica e incondicionalidad m\'odulo 3 y 7 (Motor 2)}
+
+Analizamos ahora las obstrucciones locales para un $F \in \mathbb{Z}$ arbitrario que cumpla $2 \nmid F$, $3 \nmid F$ y $7 \nmid F$ en el sistema general
+\begin{equation}\label{eq:gen}
+g^2 = F^2 + 16a^2, \qquad b^2 = F^2 - 34a^2, \qquad K_A^2 = 16F^2 + 306a^2.
+\end{equation}
+
+\subsection{Paso 2.1: Cascada 2-\'adica ($8 \mid a$ y $4 \mid K_A$)}
+
+Recordemos que todo cuadrado entero satisface $x^2 \equiv 0, 1 \text{ o } 4 \pmod 8$, y si $x$ es impar entonces $x^2 \equiv 1 \pmod 8$. Como $F$ es impar, $F^2 \equiv 1 \pmod 8$.
+\begin{itemize}
+\item \textbf{Nivel $2^1$:} Si $a$ fuera impar, entonces $a^2 \equiv 1 \pmod 8$ y la segunda ecuaci\'on dar\'ia
+\[
+b^2 = F^2 - 34a^2 \equiv 1 - 2\cdot 1 \equiv 7 \pmod 8,
+\]
+imposible. Luego $2 \mid a$, digamos $a = 2a_1$. Sustituyendo en la tercera ecuaci\'on:
+\[
+K_A^2 = 16F^2 + 306(4a_1^2) = 2(8F^2 + 612a_1^2),
+\]
+por lo que $K_A^2$ es par y en consecuencia $2 \mid K_A$, digamos $K_A = 2k_1$. Dividiendo por $4$:
+\[
+k_1^2 = 4F^2 + 306a_1^2.
+\]
+\item \textbf{Nivel $2^2$:} Si $a_1$ fuera impar, entonces $a_1^2 \equiv 1 \pmod 8$, $4F^2 \equiv 4 \pmod 8$ y $306a_1^2 \equiv 2 \pmod 8$, lo que dar\'ia $k_1^2 \equiv 6 \pmod 8$, imposible. Luego $2 \mid a_1$, es decir $a_1 = 2a_2$ (y $4 \mid a$). Sustituyendo:
+\[
+k_1^2 = 4F^2 + 306(4a_2^2) = 2(2F^2 + 612a_2^2),
+\]
+por lo que $2 \mid k_1$, digamos $k_1 = 2k_2$ (y $4 \mid K_A$). Dividiendo por $4$:
+\[
+k_2^2 = F^2 + 306a_2^2.
+\]
+\item \textbf{Nivel $2^3$:} Si $a_2$ fuera impar, entonces $a_2^2 \equiv 1 \pmod 8$ y resultar\'ia
+\[
+k_2^2 \equiv 1 + 2\cdot 1 = 3 \pmod 8,
+\]
+imposible. Por lo tanto $2 \mid a_2$, es decir $a_2 = 2a_3$, lo que establece incondicionalmente
+\[
+a = 8a_3 \quad (8 \mid a) \qquad \text{y} \qquad K_A = 4k_2 \quad (4 \mid K_A).
+\]
+\end{itemize}
+
+\subsection{Paso 2.2: Obstrucci\'on incondicional m\'odulo 3 ($3 \mid a$)}
+
+En la primera ecuaci\'on $g^2 = F^2 + 16a^2$, como $16 = 3\cdot 5 + 1 \equiv 1 \pmod 3$, se tiene $g^2 \equiv F^2 + a^2 \pmod 3$. Bajo la hip\'otesis $3 \nmid F$, es $F^2 \equiv 1 \pmod 3$. Si supusi\'eramos $3 \nmid a$, tendr\'iamos $a^2 \equiv 1 \pmod 3$ y por consiguiente $g^2 \equiv 1 + 1 = 2 \pmod 3$. Pero los cuadrados en $\mathbb{Z}/3\mathbb{Z}$ son \'unicamente $0^2 = 0$ y $(\pm 1)^2 = 1$. Esta contradicci\'on prueba $3 \mid a$ sin requerir ninguna hip\'otesis sobre $3 \nmid g$ (\path{tres_dvd_a_incondicional_en_153}).
+
+\subsection{Paso 2.3: Obstrucci\'on acoplada m\'odulo 7 ($7 \mid a$)}
+
+En $\mathbb{Z}/7\mathbb{Z}$, los residuos cuadr\'aticos son $Q_7 = \{0, 1, 2, 4\}$ y los no residuos son $N_7 = \{3, 5, 6\}$. Como $16 \equiv 2$, $-34 \equiv 1$, $16 \equiv 2$ y $306 \equiv 5 \pmod 7$, el sistema \eqref{eq:gen} implica simult\'aneamente:
+\[
+g^2 \equiv F^2 + 2a^2, \qquad b^2 \equiv F^2 + a^2, \qquad K_A^2 \equiv 2F^2 + 5a^2 \pmod 7.
+\]
+Si $7 \nmid F$ y $7 \nmid a$, definimos $r = (a/F)^2 \in \{1, 2, 4\} \subset (\mathbb{Z}/7\mathbb{Z})^\times$. Dividiendo cada congruencia por $F^2 \in \{1, 2, 4\}$ (lo cual preserva la pertenencia a $Q_7$), la resolubilidad exige que los tres valores $1 + 2r$, $1 + r$ y $2 + 5r$ pertenezcan simult\'aneamente a $Q_7$:
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{6pt}
+\begin{tabular}{|c|c|c|c|l|}
+\hline
+\textbf{$r = (a/F)^2 \bmod 7$} & \textbf{$1 + 2r \bmod 7$} & \textbf{$1 + r \bmod 7$} & \textbf{$2 + 5r \bmod 7$} & \textbf{Obstrucci\'on en $N_7 = \{3,5,6\}$} \\
+\hline
+$r = 1$ & $3 \in N_7$ & $2 \in Q_7$ & $0 \in Q_7$ & Falla la ecuaci\'on de $g^2$. \\
+$r = 2$ & $5 \in N_7$ & $3 \in N_7$ & $5 \in N_7$ & Fallan las tres ecuaciones. \\
+$r = 4$ & $2 \in Q_7$ & $5 \in N_7$ & $1 \in Q_7$ & Falla la ecuaci\'on de $b^2$. \\
+\hline
+\end{tabular}
+\tablacaption{Verificaci\'on exhaustiva de la obstrucci\'on acoplada m\'odulo $7$ para $r \in \{1,2,4\}$.}
+\end{center}
+Ning\'un $r \in \{1,2,4\}$ sobrevive; por tanto, $7 \mid a$ incondicionalmente.
+
+\subsection{Paso 2.4: S\'intesis $168 \mid a$ y cierre local-arquimediano para $|F| \le 979$}
+
+De los Pasos 2.1, 2.2 y 2.3 tenemos $8 \mid a$, $3 \mid a$ y $7 \mid a$. Usando las identidades de B\'ezout $(-1)\cdot 8 + 3\cdot 3 = 1$ y $(-2)\cdot 24 + 7\cdot 7 = 1$, se obtiene primero $24 \mid a$ y luego $168 \mid a$ (\path{ciento_sesenta_y_ocho_dvd_a_en_153}). Escribiendo $a = 168k$ con $k \in \mathbb{Z}$, la condici\'on $a \neq 0$ equivale a $k \neq 0$, de donde $k^2 \ge 1$. Sustituyendo en la cota $34a^2 \le F^2$:
+\[
+959\,616 = 34 \cdot 168^2 \le 34 \cdot 168^2 k^2 = 34a^2 \le F^2.
+\]
+En consecuencia, siempre que $F^2 < 959\,616$ (esto es, $|F| \le \lfloor\sqrt{959\,615}\rfloor = 979$, pues $979^2 = 958\,441 < 959\,616 < 960\,400 = 980^2$), llegamos a contradicci\'on (\path{cierre_local_arquimediano_168}). En particular, para $F = 841$:
+\[
+841 \equiv 1 \pmod 2, \quad 841 \equiv 1 \pmod 3, \quad 841 \equiv 1 \pmod 7, \quad 841^2 = 707\,281 < 959\,616,
+\]
+lo que entrega una demostraci\'on elemental, completa e independiente del Teorema \#791 sin descenso infinito (\path{obstruccion_local_168_y_prueba_independiente_841}).
+
+\section{Paso 3: Segunda demostraci\'on v\'ia descenso cu\'artico y fortalecimiento sin $K_A$ (Motor 3)}
+
+El enunciado oficial del Teorema \#791 en \path{FORMAL_N3/Sistema153_8_43.lean} demuestra \path{no_solucion_F_841_en_153} invocando directamente el Teorema \#790 (\path{no_solucion_sistema153_universal}), el cual ignora la tercera ecuaci\'on \eqref{eq:d3} (\path{_hKA}). Resumimos la cadena exacta que realiza el descenso para el par $(g^2 = F^2 + 16a^2, b^2 = F^2 - 34a^2)$ con $a \neq 0$:
+\begin{enumerate}
+\item \textbf{Primitivizaci\'on:} sea $d = \gcd(|F|,|a|) \ge 1$. Entonces $d^2 \mid g^2$ y $d^2 \mid b^2$, de modo que $d \mid g$ y $d \mid b$. Dividiendo por $d$ se obtiene una soluci\'on primitiva $(g_1, b_1, F_1, a_1)$ con $F_0 = |F_1|$, $a_0 = |a_1| > 0$, $\gcd(F_0, a_0) = 1$, $g_0^2 = F_0^2 + 16a_0^2$ y $b_1^2 = F_1^2 - 34a_1^2$.
+\item \textbf{Paridad forzada:} si $F_0$ fuera par, $a_0$ ser\'ia impar y $b_1^2 \equiv 0 - 34 \equiv 2 \pmod 4$, imposible. As\'i $F_0$ y $g_0$ son impares y $\gcd(g_0, F_0) = 1$.
+\item \textbf{Parametrizaci\'on pitag\'orica de $g_0^2 - F_0^2 = 16a_0^2$:} existen naturales $s > 0$ y $t$ impar con $\gcd(s,t) = 1$ tales que $a_0 = st$ y $F_0 = |t^2 - 4s^2|$ (o $4s^2 - t^2$, con id\'entico cuadrado).
+\item \textbf{Cu\'artica irreducible y descenso infinito de Fermat:} sustituyendo en $b_1^2 = F_0^2 - 34a_0^2$ resulta
+\[
+b_1^2 = (t^2 - 4s^2)^2 - 34s^2t^2 = t^4 - 42s^2t^2 + 16s^4.
+\]
+El teorema \path{no_solucion_cuartica_153} (certificado en los bloques 3--7 del extracto \path{Teorema791F841En153.lean}) factoriza $b_1^2 = (t^2 - 21s^2)^2 - 425s^4$, separa los casos por $\gcd$ en el factor primo $5$ y ejecuta un descenso estricto en $s + t > 0$, concluyendo \path{False}.
+\end{enumerate}
+Especializando en $F = 841$, esto certifica \path{fortalecimiento_sin_hKA_841}: incluso suprimiendo $K_A^2 = 16\cdot 841^2 + 306a^2$, el par $g^2 = 841^2 + 16a^2$ y $b^2 = 841^2 - 34a^2$ carece de soluciones enteras con $a \neq 0$.
+
+\section{Paso 4: Frontera local-global y necesidad de hip\'otesis (Motores 4 y 5)}
+
+Para contrastar ambos m\'etodos, el Motor 4 (\path{escala_limite_local_y_familia_primos_841}) certifica las escalas primas cuadradas en torno a la frontera $|F| \le 979$. Los primos $q$ con $\gcd(q,42)=1$ y $q^2 \le 979$ son exactamente $\{5, 11, 13, 17, 19, 23, 29, 31\}$. En $q = 31$ ($F = 961$), $961^2 = 923\,521 < 959\,616$, por lo que \path{cierre_local_arquimediano_168} cierra $F = 961$ sin descenso. En $q = 37$ ($F = 1369$), $1369^2 = 1\,874\,161 > 959\,616$, por lo que $168 \mid a$ deja de excluir soluciones locales (permite $a = 168$, con $34\cdot 168^2 < 1369^2$) y el cierre de $37^2 = 1369$, $41^2 = 1681$, $53^2 = 2809$ y $73^2 = 5329$ requiere el descenso cu\'artico global.
+
+Finalmente, el Motor 5 (\path{necesidad_hipotesis_y_testigos_841}) verifica en aritm\'etica exacta cuatro testigos en $F = 841$ que establecen la imposibilidad de relajar arbitrariamente las hip\'otesis:
+\begin{align*}
+(g,b,K_A,a) &= (841, 841, 3364, 0): & 841^2 &= 841^2 + 0, \quad 3364^2 = 16\cdot 841^2, \\
+(a,g) &= (3045, 12209): & 12209^2 &= 149\,059\,681 = 707\,281 + 16\cdot 9\,272\,025, \\
+(a,b) &= (28, 825): & 825^2 &= 680\,625 = 707\,281 - 34\cdot 784, \\
+(a,K_A) &= (40, 3436): & 3436^2 &= 11\,806\,096 = 11\,316\,496 + 306\cdot 1600.
+\end{align*}
+Es instructivo observar c\'omo falla la obstrucci\'on $168 \mid a$ en los testigos individuales: el testigo $(a,b) = (28,825)$ es la \'unica soluci\'on con $a > 0$ de \eqref{eq:d2} en $1 \le a \le 144$ (verificado exhaustivamente en SymPy), satisface $4 \mid 28$ y $7 \mid 28$, pero falla $8 \mid a$ y $3 \mid a$; an\'alogamente, $(a,K_A) = (40,3436)$ satisface $8 \mid 40$ y $4 \mid 3436$, pero falla $3 \mid a$ y $7 \mid a$.
+
+\section{Paso 5: Correspondencia formal en Lean 4.36.0 y alcance honesto}
+
+El paquete consta de dos m\'odulos Lean 4.36.0 + Mathlib compilados en serie (\path{LEAN_NUM_THREADS=1}, \path{-j 1}, \path{LEAN_ACTIVOS: 0}):
+\begin{itemize}
+\item \path{Teorema791F841En153.lean}: extracto fiel y autocontenido de \path{FORMAL_N3/Sistema153_8_43.lean} (l\'ineas 1--1255), que concluye con \path{no_solucion_F_841_en_153} (\path{EXIT_CODE_1 = 0}).
+\item \path{Teorema791F841En153Verificado.lean}: importa el extracto y certifica los Motores 1--5 y \path{teorema_791_maestro} (\path{EXIT_CODE_2 = 0}).
+\end{itemize}
+La verificaci\'on independiente en SymPy 1.14.0 (\path{PRUEBAS/verificar_teorema_791_sympy.py}) confirm\'o \path{ALL_OK} para las identidades simb\'olicas, las tablas modulares m\'odulo $3$ y $7$, el barrido completo de $1 \le a \le 144$ en $F = 841$ y los cuatro testigos.
+
+\begin{center}
+\footnotesize
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{|p{5.5cm}|p{5.7cm}|p{3.8cm}|}
+\hline
+\textbf{Declaraci\'on Lean 4} & \textbf{Papel en la demostraci\'on} & \textbf{Axiomas (\path{#print axioms})} \\
+\hline
+\path{no_solucion_F_841_en_153} & Teorema \#791 oficial (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{identidades_y_cota_841} & Motor 1: $|a| \le 144$ e identidades (Paso 1). & \path{propext, Classical.choice, Quot.sound} \\
+\path{tres_dvd_a_incondicional_en_153} & $3 \nmid F \Rightarrow 3 \mid a$ incondicional (Paso 2.2). & \path{propext, Classical.choice, Quot.sound} \\
+\path{ciento_sesenta_y_ocho_dvd_a_en_153} & Obstrucci\'on $168 \mid a \wedge 4 \mid K_A$ (Paso 2.4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{cierre_local_arquimediano_168} & Cierre local $|F| \le 979$ (Paso 2.4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{obstruccion_local_168_y_prueba_independiente_841} & Prueba independiente sin descenso (Paso 2.4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{fortalecimiento_sin_hKA_841} & Motor 3: cierre de $F = 841$ sin $K_A$ (Paso 3). & \path{propext, Classical.choice, Quot.sound} \\
+\path{escala_limite_local_y_familia_primos_841} & Motor 4: $31^2, 37^2, 41^2, 53^2, 73^2$ (Paso 4). & \path{propext, Classical.choice, Quot.sound} \\
+\path{necesidad_hipotesis_y_testigos_841} & Motor 5: cuatro testigos exactos (Paso 4). & \path{propext} \\
+\path{teorema_791_maestro} & S\'intesis unificada del paquete (Pasos 1--4). & \path{propext, Classical.choice, Quot.sound} \\
+\hline
+\end{tabular}
+\tablacaption{Resumen de declaraciones certificadas y axiomas en Lean 4.36.0 + Mathlib.}
+\end{center}
+
+\medskip\noindent\textbf{Cierre de alcance honesto.} Todas las declaraciones compiladas exhiben \path{0 sorry}, \path{0 sorryAx}, ausencia de \path{native_decide} y dependencia exclusiva de axiomas est\'andar de Lean 4. El Teorema \#791 cierra de forma definitiva la escala $F = 841 = 29^2$ (y el r\'egimen local $|F| \le 979$ con $\gcd(F,42)=1$) dentro del sistema $m_G = 153$ de $N_* = 25$; el cierre global de $N_3$ y el problema $9/9$ con $\omega(E) \ge 4$ permanecen como objetivos abiertos de la investigaci\'on de MILO.
+
+\end{document}
